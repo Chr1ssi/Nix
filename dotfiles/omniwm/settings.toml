@@ -86,7 +86,7 @@ workspaceSwipeFingerCount = 3
 
 [hiddenBar]
 enabled = true
-hiddenBundleIDs = []
+hiddenBundleIDs = ["bobko.aerospace", "com.anthropic.claudefordesktop", "com.openai.sky.CUAService", "com.wireguard.macos", "org.localsend.localsendApp", "com.tonnoz.slapmac"]
 rehideIntervalSeconds = 5.0
 
 [mouseWarp]
@@ -177,7 +177,7 @@ hideEmptyWorkspaces = false
 hideInNativeFullscreen = false
 hoverPreviewsEnabled = true
 notchActiveZoneWidth = 180.0
-notchMode = "moveBelowMenuBar"
+notchMode = "splitActiveLeft"
 notificationBadgeRefreshIntervalSeconds = 5.0
 notificationBadges = "off"
 position = "overlappingMenuBar"
@@ -1094,19 +1094,3 @@ name = "7"
 
 [workspaces.monitorAssignment]
 type = "secondary"
-
-[[workspaces]]
-id = "0E18F6B0-345A-4078-8B21-33641F07A861"
-layoutType = "niri"
-name = "8"
-
-[workspaces.monitorAssignment]
-type = "main"
-
-[[workspaces]]
-id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A"
-layoutType = "niri"
-name = "9"
-
-[workspaces.monitorAssignment]
-type = "main"
