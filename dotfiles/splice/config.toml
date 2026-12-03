@@ -133,6 +133,13 @@ opacity = 1.0
 app_id = "librewolf"
 video = true
 
+# BongoCat (native Linux-Version, Steam-Startoption `env -u WAYLAND_DISPLAY %command%`, damit das
+# Transparenz-Plugin über X11 läuft): durchsichtiges Overlay über DP-3, auf allen Workspaces, Klicks gehen durch.
+[[rules]]
+app_id = "BongoCat.x86_64"
+output = "DP-3"
+overlay = true
+
 [[outputs]]
 name = "HDMI-A-1"
 mode = "2560x1080@60"
