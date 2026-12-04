@@ -140,6 +140,12 @@ app_id = "BongoCat.x86_64"
 output = "DP-3"
 overlay = true
 
+# Astroneer kennt nur Fenster und randloses Vollbild und hält die Maus nicht selbst fest: sie bleibt im
+# Spiel, solange es den Fokus hat, und wird erst beim Workspace-Wechsel frei.
+[[rules]]
+app_id = "steam_app_361420"
+confine_pointer = true
+
 [[outputs]]
 name = "HDMI-A-1"
 mode = "2560x1080@60"
