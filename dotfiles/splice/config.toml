@@ -22,6 +22,12 @@ builtin_shell = true
 enabled = true
 output = "DP-3"
 
+# Nachtlicht folgt dem Sonnenstand (Darmstadt): tagsüber neutral, nachts warm.
+# Erst einkommentieren, wenn der laufende Compositor den Schlüssel kennt – ein älterer lehnt ihn ab
+# und fällt beim Login auf die Standard-Konfiguration zurück.
+# [night_light]
+# location = "49.87:8.65"
+
 [idle]
 lock_after_seconds = 600
 monitor_off_after_seconds = 6000
