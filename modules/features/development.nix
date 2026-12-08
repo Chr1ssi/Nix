@@ -190,6 +190,8 @@
           cargo
           rust-analyzer
           python3
+          # On PATH for Claude Code's LSP plugin; Zed uses the store path above.
+          basedpyright
           nodejs
           gradle
           nil
