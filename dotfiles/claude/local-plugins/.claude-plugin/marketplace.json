@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "local",
+  "description": "Eigene Plugins, lokal gepflegt",
+  "owner": { "name": "Christoph Keil" },
+  "plugins": [
+    {
+      "name": "basedpyright-lsp",
+      "description": "Python language server (basedpyright), same as in Zed",
+      "source": "./basedpyright-lsp"
+    }
+  ]
+}
