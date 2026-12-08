@@ -12,7 +12,7 @@
       };
     in
     {
-      formatter = pkgs.nixfmt;
+      formatter = pkgs.nixfmt-tree;
 
       checks = {
         formatting =
