@@ -178,7 +178,7 @@ shadow = 16
 accel_profile = "flat"
 
 [render]
-late_scheduling = false
+late_scheduling = true
 
 # Bewegtes Wallpaper (docs/effects.md im Splice-Repo). Die Partikel je Wallpaper lassen sich im
 # Commandcenter umschalten; diese Wahl wird pro Bild gemerkt und geht `particles` und
