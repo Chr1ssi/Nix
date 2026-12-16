@@ -179,3 +179,10 @@ accel_profile = "flat"
 
 [render]
 late_scheduling = false
+
+# Bewegtes Wallpaper (docs/effects.md im Splice-Repo). Die Partikel je Wallpaper lassen sich im
+# Commandcenter umschalten; diese Wahl wird pro Bild gemerkt und geht `particles` und
+# [[wallpaper_rules]] vor.
+[wallpaper_effects]
+glitch = 0.4              # 0 = nie, 1 = alle paar Sekunden
+particles = "dust"        # none | dust | rain | snow, für Wallpaper ohne eigene Wahl
