@@ -166,11 +166,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797439496,
-        "narHash": "sha256-++zUCqOA73/5blLC/ybDouK8AgpzlIvllMMCWBOJS7k=",
+        "lastModified": 1797440571,
+        "narHash": "sha256-n7Z1C7y9XCQFZtSPXGQQSrUGU8Waz21+eQg6fzpkUTo=",
         "owner": "Chr1ssi",
         "repo": "Splice-Compositor",
-        "rev": "000cdf2773fb076f4dc0330eb3c68d0220c36073",
+        "rev": "105c6a3a9db8bc57c7aed7b90b6a8124b27e2c19",
         "type": "github"
       },
       "original": {
