@@ -52,8 +52,8 @@
 
       # Like splice: a plain file in the repo, linked out of the store so the OmniWM settings
       # window can write it (OmniWM resolves the link) and OmniWM reloads it live.
-      xdg.configFile."omniwm/settings.toml".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/omniwm/settings.toml";
+      xdg.configFile."omniwm/settings.luau".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/dotfiles/omniwm/settings.luau";
 
       home.packages = [ screenshot ];
 
