@@ -182,7 +182,7 @@
       xdg.dataFile."streamdeck-icons/zed.svg".source =
         "${pkgs.papirus-icon-theme}/share/icons/Papirus/64x64/apps/zed.svg";
       xdg.dataFile."streamdeck-icons/opencode.png".source =
-        "${pkgs.opencode-desktop}/share/icons/hicolor/128x128/apps/opencode-desktop.png";
+        "${pkgs.opencode-desktop}/share/icons/hicolor/128x128/apps/ai.opencode.desktop.png";
       xdg.dataFile."streamdeck-icons/screenshot-region.svg".source = lightIcon {
         path = "${papirus}/24x24/actions/image-crop.svg";
         from = "#444444";
