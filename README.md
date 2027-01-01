@@ -26,6 +26,26 @@ Der Befehl erwartet eine Apple-ID und ein app-spezifisches Passwort. Beide
 werden im GNOME-Keyring gespeichert und nicht in die Nix-Konfiguration
 geschrieben.
 
+### iCloud Drive
+
+Der Desktop hängt iCloud Drive mit `rclone` unter `~/iCloud` ein (Benutzerdienst `icloud-drive`).
+Nach dem ersten Rebuild wird das Konto einmalig eingerichtet, mit dem Remote-Namen `icloud` und dem
+Typ `iclouddrive`:
+
+```sh
+rclone config
+systemctl --user start icloud-drive
+```
+
+Apple verlangt dafür das normale Apple-ID-Passwort und einen 2FA-Code; app-spezifische Passwörter
+funktionieren nicht. Passwort (nur verschleiert) und Sitzung stehen in `~/.config/rclone/rclone.conf`.
+Die Sitzung läuft nach 30 Tagen ab, danach:
+
+```sh
+rclone config reconnect icloud:
+systemctl --user restart icloud-drive
+```
+
 ## Ziele
 
 Das Setup verfolgt einige grundlegende Prinzipien:
@@ -95,7 +115,7 @@ Die Konfiguration folgt dem *dendritic pattern*: `flake-parts` und `import-tree`
 - **`features/`**: ein Feature pro Datei, zum Beispiel `audio`, `streamdeck`, `greeter`, `splice`, `theming`, `terminal`, `shell`, `development`, `gaming`. Hat ein Feature sowohl einen NixOS- als auch einen Home-Manager-Teil, hängt das NixOS-Modul den Home-Manager-Teil selbst über `home-manager.sharedModules` ein. Der Host importiert dann nur `nixos.<feature>`.
 - **`hosts/`**: `desktop/` und `vm/` enthalten neben der Host-Definition auch Hardware und Storage bzw. Disko; `mac.nix` ist die nix-darwin-Konfiguration. Hosts wählen Features aus und setzen hostspezifische Werte.
 - **Shell:** `features/shell.nix` enthält `fish` (NixOS, inklusive Login-Shell) und `zsh` (macOS). Gemeinsame Aliase stehen an einer Stelle.
-- **Reine Home-Manager-Features** (`theming`, `terminal`, `file-manager`, `starship`, `calendar`, `obsidian`) werden vom Host direkt unter `home-manager.users.chris.imports` aufgeführt.
+- **Reine Home-Manager-Features** (`theming`, `terminal`, `file-manager`, `starship`, `calendar`, `icloud-drive`, `obsidian`) werden vom Host direkt unter `home-manager.users.chris.imports` aufgeführt.
 
 Home Manager wird über die jeweilige NixOS- bzw. nix-darwin-Konfiguration eingebunden. Ein separater `home-manager switch` ist daher nicht notwendig.
 

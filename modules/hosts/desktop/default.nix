@@ -62,6 +62,7 @@
               config.flake.modules.homeManager.file-manager
               config.flake.modules.homeManager.starship
               config.flake.modules.homeManager.calendar
+              config.flake.modules.homeManager.icloud-drive
               config.flake.modules.homeManager.obsidian
             ];
 
