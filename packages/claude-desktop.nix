@@ -48,11 +48,11 @@
 
 stdenv.mkDerivation rec {
   pname = "claude-desktop";
-  version = "20.3155.1";
+  version = "20.12914.0";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
-    hash = "sha256-tBgsN6OKmKSLSODVePSlr5fsaZT53FkKNIfuDsQnaoI=";
+    hash = "sha256-66I/HywV6Ts1gVin9qdFB7hl93x6q91W2NeuyrAfBro=";
   };
 
   nativeBuildInputs = [
