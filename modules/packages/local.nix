@@ -13,6 +13,13 @@
     # name and the version. Drop this once nixpkgs' package passes the check.
     streamdeck-ui = prev.streamdeck-ui.overrideAttrs { dontCheckPythonMetadata = true; };
 
+    # For some accounts Apple refuses the first sign-in request to iCloud with -900007 and accepts a
+    # second one; rclone 1.76.1 stops at the first. icloudpd fixed the same in its issue 1499.
+    # Drop this once rclone retries by itself.
+    rclone = prev.rclone.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../packages/rclone-icloud-signin-retry.patch ];
+    });
+
     local = {
       claude-desktop = final.callPackage ../../packages/claude-desktop.nix { };
     };

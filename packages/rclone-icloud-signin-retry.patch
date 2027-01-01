@@ -1,0 +1,136 @@
+diff --git a/backend/iclouddrive/api/session.go b/backend/iclouddrive/api/session.go
+index c1df507..5472d01 100644
+--- a/backend/iclouddrive/api/session.go
++++ b/backend/iclouddrive/api/session.go
+@@ -218,6 +218,22 @@ func (s *Session) Requires2FA() bool {
+ 	return s.AccountInfo.DsInfo != nil && s.AccountInfo.DsInfo.HsaVersion == 2 && s.AccountInfo.HsaChallengeRequired
+ }
+ 
++// srpInitRefused is the Apple service error for a signin/init that has to be sent again
++const srpInitRefused = "-900007"
++
++// startSRP creates a new SRP key and sends its public value to Apple
++func (s *Session) startSRP(ctx context.Context, appleID string) (*srpClient, *srpInitResponse, error) {
++	client, err := newSRPClient()
++	if err != nil {
++		return nil, nil, fmt.Errorf("newSRPClient: %w", err)
++	}
++	initResp, err := s.authSRPInit(ctx, base64.StdEncoding.EncodeToString(client.getABytes()), appleID)
++	if err != nil {
++		return nil, nil, fmt.Errorf("authSRPInit: %w", err)
++	}
++	return client, initResp, nil
++}
++
+ // SignIn performs SRP-based authentication against Apple's idmsa endpoint
+ func (s *Session) SignIn(ctx context.Context, appleID, password string) error {
+ 	// Step 1: Initialize the auth session
+@@ -231,15 +247,15 @@ func (s *Session) SignIn(ctx context.Context, appleID, password string) error {
+ 	}
+ 
+ 	// Step 3: SRP init - send client public value A, get salt + B
+-	client, err := newSRPClient()
+-	if err != nil {
+-		return fmt.Errorf("newSRPClient: %w", err)
++	client, initResp, err := s.startSRP(ctx, appleID)
++	if err != nil && strings.Contains(err.Error(), srpInitRefused) {
++		// Apple refuses the first attempt for some accounts and accepts a
++		// second one with a new key, which is what icloud.com does too.
++		fs.Debugf(nil, "iclouddrive: signin/init refused with %s, trying once more", srpInitRefused)
++		client, initResp, err = s.startSRP(ctx, appleID)
+ 	}
+-	aBase64 := base64.StdEncoding.EncodeToString(client.getABytes())
+-
+-	initResp, err := s.authSRPInit(ctx, aBase64, appleID)
+ 	if err != nil {
+-		return fmt.Errorf("authSRPInit: %w", err)
++		return err
+ 	}
+ 
+ 	// Decode server values
+@@ -375,6 +391,10 @@ func (s *Session) authSRPInit(ctx context.Context, aBase64, accountName string)
+ 	var initResp srpInitResponse
+ 	resp, err := s.srv.CallJSON(ctx, &opts, nil, &initResp)
+ 	if err != nil {
++		if resp != nil {
++			// The next attempt has to send the scnt from the refusal
++			s.extractHeaders(resp)
++		}
+ 		return nil, err
+ 	}
+ 
+diff --git a/backend/iclouddrive/api/signin_retry_test.go b/backend/iclouddrive/api/signin_retry_test.go
+new file mode 100644
+index 0000000..cc624da
+--- /dev/null
++++ b/backend/iclouddrive/api/signin_retry_test.go
+@@ -0,0 +1,69 @@
++package api
++
++import (
++	"context"
++	"encoding/json"
++	"io"
++	"net/http"
++	"strings"
++	"testing"
++
++	"github.com/rclone/rclone/lib/rest"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++type roundTripFunc func(*http.Request) (*http.Response, error)
++
++func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
++
++// signInWith signs in against a fake Apple that refuses the first `refusals` signin/init with code
++func signInWith(t *testing.T, refusals int, code string) (keys, scnts []string, completed bool, err error) {
++	s := NewSession()
++	s.srv = rest.NewClient(&http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
++		status, body, header := 200, "{}", http.Header{}
++		switch {
++		case strings.HasSuffix(r.URL.Path, "/signin/init"):
++			var req struct {
++				A string `json:"a"`
++			}
++			require.NoError(t, json.NewDecoder(r.Body).Decode(&req))
++			keys = append(keys, req.A)
++			scnts = append(scnts, r.Header.Get("scnt"))
++			if len(keys) <= refusals {
++				status = 400
++				header.Set("scnt", "from-refusal")
++				body = `{"iteration":0,"serviceErrors":[{"code":"` + code + `"}]}`
++			} else {
++				body = `{"iteration":1000,"salt":"c2FsdA==","b":"Ag==","c":"c","protocol":"s2k"}`
++			}
++		case strings.HasSuffix(r.URL.Path, "/signin/complete"):
++			completed = true
++		}
++		return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil
++	})})
++	err = s.SignIn(context.Background(), "a@example.com", "pw")
++	return keys, scnts, completed, err
++}
++
++func TestSignInRetriesRefusedInit(t *testing.T) {
++	keys, scnts, completed, err := signInWith(t, 1, "-900007")
++	require.NoError(t, err)
++	assert.True(t, completed)
++	require.Len(t, keys, 2)
++	assert.NotEqual(t, keys[0], keys[1])
++	assert.Equal(t, []string{"", "from-refusal"}, scnts)
++}
++
++func TestSignInRetriesOnlyOnce(t *testing.T) {
++	keys, _, completed, err := signInWith(t, 9, "-900007")
++	assert.ErrorContains(t, err, "-900007")
++	assert.False(t, completed)
++	assert.Len(t, keys, 2)
++}
++
++func TestSignInDoesNotRetryOtherErrors(t *testing.T) {
++	keys, _, _, err := signInWith(t, 9, "-20283")
++	assert.ErrorContains(t, err, "-20283")
++	assert.Len(t, keys, 1)
++}
