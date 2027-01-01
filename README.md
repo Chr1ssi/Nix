@@ -115,7 +115,7 @@ Die Konfiguration folgt dem *dendritic pattern*: `flake-parts` und `import-tree`
 - **`features/`**: ein Feature pro Datei, zum Beispiel `audio`, `streamdeck`, `greeter`, `splice`, `theming`, `terminal`, `shell`, `development`, `gaming`. Hat ein Feature sowohl einen NixOS- als auch einen Home-Manager-Teil, hängt das NixOS-Modul den Home-Manager-Teil selbst über `home-manager.sharedModules` ein. Der Host importiert dann nur `nixos.<feature>`.
 - **`hosts/`**: `desktop/` und `vm/` enthalten neben der Host-Definition auch Hardware und Storage bzw. Disko; `mac.nix` ist die nix-darwin-Konfiguration. Hosts wählen Features aus und setzen hostspezifische Werte.
 - **Shell:** `features/shell.nix` enthält `fish` (NixOS, inklusive Login-Shell) und `zsh` (macOS). Gemeinsame Aliase stehen an einer Stelle.
-- **Reine Home-Manager-Features** (`theming`, `terminal`, `file-manager`, `starship`, `calendar`, `icloud-drive`, `obsidian`) werden vom Host direkt unter `home-manager.users.chris.imports` aufgeführt.
+- **Reine Home-Manager-Features** (`theming`, `terminal`, `file-manager`, `starship`, `calendar`, `icloud-drive`) werden vom Host direkt unter `home-manager.users.chris.imports` aufgeführt.
 
 Home Manager wird über die jeweilige NixOS- bzw. nix-darwin-Konfiguration eingebunden. Ein separater `home-manager switch` ist daher nicht notwendig.
 

@@ -37,7 +37,6 @@
 
           casks = [
             "claude"
-            "obsidian"
             "the-unarchiver"
             "font-iosevka-term-nerd-font"
             "homebrew-app"
@@ -95,7 +94,6 @@
               config.flake.modules.homeManager.zsh
               config.flake.modules.homeManager.starship
               config.flake.modules.homeManager.development
-              config.flake.modules.homeManager.obsidian
               config.flake.modules.homeManager.omniwm
             ];
           };
