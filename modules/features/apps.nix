@@ -14,6 +14,8 @@
       home.packages = with pkgs; [
         mpv
         imv
+        # Only the PDF plugin: the comic book one would become the default app for 7z, rar and tar archives.
+        (zathura.override { plugins = [ zathuraPkgs.zathura_pdf_mupdf ]; })
         local.claude-desktop
       ];
 
@@ -21,6 +23,7 @@
       xdg.mimeApps = {
         enable = true;
         defaultApplications = {
+          "application/pdf" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
           "image/gif" = [ "imv-dir.desktop" ];
           "image/jpeg" = [ "imv-dir.desktop" ];
           "image/png" = [ "imv-dir.desktop" ];
